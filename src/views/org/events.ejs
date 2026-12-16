@@ -1,3 +1,19 @@
-<%# Página provisória (F01). A F02 substitui pela lista de eventos do organizador. %>
 <h1>Meus eventos</h1>
-<p>Você ainda não tem eventos.</p>
+<p><a href="/org/events/new">Novo evento</a></p>
+<% if (events.length === 0) { %>
+  <p>Você ainda não tem eventos.</p>
+<% } else { %>
+  <table id="events">
+    <thead><tr><th>Evento</th><th>Data</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <% events.forEach(function (e) { %>
+        <tr data-event-id="<%= e.id %>">
+          <td><%= e.name %></td>
+          <td><%= formatDateTimeBR(e.startsAt) %></td>
+          <td><%= STATUS_LABEL[e.status] %></td>
+          <td><a href="/org/events/<%= e.id %>">Gerenciar</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
