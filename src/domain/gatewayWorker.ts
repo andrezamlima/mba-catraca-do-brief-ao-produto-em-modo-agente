@@ -19,6 +19,8 @@ export async function processDueAttempts(): Promise<number> {
         LIMIT ${BATCH}
         FOR UPDATE SKIP LOCKED`,
     );
+    // Aplica em ordem de ticket_id: mesma ordem de locks do cancelamento (F07), sem deadlock.
+    rows.sort((x, y) => (x.ticket_id < y.ticket_id ? -1 : x.ticket_id > y.ticket_id ? 1 : 0));
     for (const a of rows) {
       await client.query(
         `UPDATE tickets SET status = $2, updated_at = now() WHERE id = $1 AND status = 'pending'`,
