@@ -1,0 +1,16 @@
+<h1>Vitrine</h1>
+<% if (cards.length === 0) { %>
+<p id="no-events">Nenhum evento à venda no momento.</p>
+<% } else { %>
+<ul class="cards" id="events">
+  <% cards.forEach(({ event, available }) => { %>
+  <li class="card" data-event-id="<%= event.id %>">
+    <h2><a href="/events/<%= encodeURIComponent(event.id) %>"><%= event.name %></a></h2>
+    <p><span class="starts-at"><%= formatDateTimeBR(event.startsAt) %></span> · <span class="venue"><%= event.venue %></span></p>
+    <p><span class="price"><%= formatBRL(event.priceCents) %></span> ·
+      <% if (available > 0) { %><span class="available" data-available="<%= available %>"><%= available %> <%= available === 1 ? 'vaga disponível' : 'vagas disponíveis' %></span><% } else { %><span class="available sold-out" data-available="0">Ingressos esgotados</span><% } %>
+    </p>
+  </li>
+  <% }) %>
+</ul>
+<% } %>
