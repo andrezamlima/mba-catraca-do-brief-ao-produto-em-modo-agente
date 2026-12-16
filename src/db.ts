@@ -7,7 +7,7 @@ pg.types.setTypeParser(pg.types.builtins.INT8, (v) => Number(v));
 export const pool = new pg.Pool({ connectionString: config.DATABASE_URL, max: 20 });
 
 /** Algo que executa SQL: o pool ou um client dentro de transação. */
-export type Queryable = Pick<pg.PoolClient, 'query'>;
+export type Queryable = pg.Pool | pg.PoolClient;
 export type TxClient = pg.PoolClient;
 
 /** Executa uma consulta fora de transação (pool). */

@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { query, type Queryable } from '../db.js';
+import { pool, query, type Queryable } from '../db.js';
 import { newId } from '../ids.js';
 
 export type Role = 'participant' | 'organizer';
@@ -26,7 +26,7 @@ export function hashPassword(password: string): Promise<string> {
   return bcrypt.hash(password, BCRYPT_ROUNDS);
 }
 
-export async function findUserById(id: string, db: Queryable = { query }): Promise<CurrentUser | null> {
+export async function findUserById(id: string, db: Queryable = pool): Promise<CurrentUser | null> {
   const { rows } = await db.query<CurrentUser>('SELECT id, name, email, role FROM users WHERE id = $1', [id]);
   return rows[0] ?? null;
 }
