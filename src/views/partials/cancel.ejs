@@ -1,1 +1,9 @@
-<%# Slot da página de gestão (#cancel). Vazio em F02; preenchido por F07. %>
+<%# F07 — cancelamento (R11). Botão só em evento publicado; cancelado: o selo "Evento cancelado" fica no topo de org/event.ejs. %>
+<% if (event.status === 'published') { %>
+<h2>Cancelar evento</h2>
+<p>O cancelamento é irreversível: o evento sai da vitrine e da API, confirmados são estornados e pendentes cancelados.</p>
+<form id="cancel-form" method="post" action="/org/events/<%= event.id %>/cancel"
+      onsubmit="return confirm('Cancelar este evento? Esta ação não pode ser desfeita.')">
+  <button type="submit" class="danger">Cancelar evento</button>
+</form>
+<% } %>
