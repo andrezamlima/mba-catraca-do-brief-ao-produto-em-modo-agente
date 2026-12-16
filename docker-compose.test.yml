@@ -1,6 +1,6 @@
 # Ambiente dos gates: Postgres próprio (sem volume, sem porta no host) + container de testes.
 # Uso: ./scripts/gates.sh  ou  ./scripts/test.sh tests/<arquivo>.test.ts
-name: catraca-gates
+name: ${CATRACA_PROJECT:-catraca}-gates
 
 services:
   db-test:

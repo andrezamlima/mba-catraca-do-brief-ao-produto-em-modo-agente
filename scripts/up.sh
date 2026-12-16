@@ -5,4 +5,5 @@ cd "$(dirname "$0")/.."
 
 docker compose up -d --build --wait
 echo
-echo "Catraca no ar: http://localhost:3000  (health: http://localhost:3000/health)"
+port="${CATRACA_PORT:-3000}"
+echo "Catraca no ar: http://localhost:${port}  (health: http://localhost:${port}/health)"

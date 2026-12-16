@@ -49,3 +49,5 @@ Seed: `orga@catraca.dev`, `orgb@catraca.dev`, `participante@catraca.dev`, senha 
 
 ## Waves
 W1: F01 · W2: F02 ‖ F03 · W3: F04 ‖ F05 ‖ F06 · W4: F07. Waves paralelas usam `git worktree add ../catraca-F0X -b feat/F0X`, uma sessão de agente por worktree, com um primeiro commit cedo em cada branch.
+
+**Isolamento entre worktrees:** cada worktree exporta `CATRACA_PROJECT` e `CATRACA_PORT` próprios antes de qualquer script (ex.: `export CATRACA_PROJECT=catraca-f02 CATRACA_PORT=3002`). Assim `up/down/gates/test` de uma worktree não derrubam os containers de outra. Para comandos `docker compose` diretos (ex.: `exec`), passe `-p $CATRACA_PROJECT`. Sem as variáveis, vale o padrão `catraca` / 3000, que é o que o avaliador usa.
