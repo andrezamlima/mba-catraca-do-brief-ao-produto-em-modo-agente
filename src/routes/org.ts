@@ -1,5 +1,6 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { currentUser, requireOrganizer } from '../auth/index.js';
+import { cancelEvent } from '../domain/cancel.js';
 import { checkIn } from '../domain/checkin.js';
 import { eventDashboard } from '../domain/dashboard.js';
 import {
@@ -174,5 +175,22 @@ export async function orgRoutes(app: FastifyInstance): Promise<void> {
     // Relê o evento: o status pode ter mudado (cancelamento) entre a leitura e o check-in.
     const fresh = (await getOwnedEvent(event.id, event.organizerId)) ?? event;
     return renderManagePage(reply, fresh, { checkinResult });
+  });
+
+  // F07 — cancelamento (R11): só evento publicado, irreversível. 302 de volta para a gestão.
+  app.post<IdParams>('/org/events/:id/cancel', async (req, reply) => {
+    const orgId = await organizerId(req);
+    try {
+      await cancelEvent(req.params.id, orgId);
+      return reply.redirect(`/org/events/${req.params.id}`, 302);
+    } catch (err) {
+      if (err instanceof EventNotFoundError) return eventNotFound(reply);
+      if (err instanceof EventConflictError) {
+        const event = await getOwnedEvent(req.params.id, orgId);
+        if (!event) return eventNotFound(reply);
+        return renderManagePage(reply, event, { code: 409, error: err.message });
+      }
+      throw err;
+    }
   });
 }

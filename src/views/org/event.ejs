@@ -1,6 +1,7 @@
 <%# Página de gestão do evento (R04). Seções: dados, editar, publicar, check-in (F06), painel (F06), cancelamento (F07). %>
 <p><a href="/org/events">← Meus eventos</a></p>
 <h1><%= event.name %></h1>
+<% if (event.status === 'cancelled') { %><p class="error" id="event-cancelled"><strong>Evento cancelado</strong>: não pode ser editado, republicado nem receber vendas.</p><% } %>
 <% if (notice) { %><p class="notice" id="notice"><%= notice %></p><% } %>
 <% if (error) { %><p class="error" id="error"><%= error %></p><% } %>
 

@@ -11,6 +11,8 @@ Pré-requisitos: Linux ou macOS (ou WSL), Docker, Git, Node.js LTS.
 ./scripts/up.sh       # sobe app + banco, roda migrations e seed
 ./scripts/down.sh     # derruba tudo que a subida iniciou
 ./scripts/gates.sh    # lint + typecheck + testes automatizados
+./scripts/evaluator-flow.sh  # passos de API do fluxo do avaliador (2–16) contra a app no ar (~2 min)
+./scripts/burst.sh <eventId> # rajada de 30 compras simultâneas (passo 15)
 ```
 
 ## Endereços

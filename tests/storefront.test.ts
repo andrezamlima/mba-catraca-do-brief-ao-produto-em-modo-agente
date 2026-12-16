@@ -5,10 +5,9 @@ import { buildApp } from '../src/app.js';
 import { hashPassword } from '../src/auth/users.js';
 import { query } from '../src/db.js';
 import { formatLocalDateTimeInput } from '../src/domain/format.js';
-import { processDueAttempts } from '../src/domain/gatewayWorker.js';
 import { purchaseTicket } from '../src/domain/purchases.js';
 import { newId } from '../src/ids.js';
-import { makeAttemptDue } from './eventFixtures.js';
+import { makeAttemptDue, processAttemptsOf } from './eventFixtures.js';
 import { form, login, signup, uniqueEmail } from './helpers.js';
 
 const PASSWORD = 'segredo1';
@@ -159,7 +158,7 @@ describe('compra pela vitrine (R06, R08, R09)', () => {
     expect(rows[0]!.user_id).not.toBeNull();
     // Atraso real do gateway escalado por GATEWAY_DELAY_SCALE=0.01 (2–5 s → 20–50 ms).
     await new Promise((r) => setTimeout(r, 100));
-    await processDueAttempts();
+    await processAttemptsOf([rows[0]!.id]);
 
     const confirmed = await get('/my-tickets', cookie);
     expect(ticketRows(confirmed.body)).toEqual([{ code, status: 'confirmed' }]);
@@ -231,7 +230,7 @@ describe('esgotado (R05, R07, R08)', () => {
 
     // Gateway recusa → vaga liberada → formulário volta e a compra passa.
     await makeAttemptDue(other.ticket.id);
-    await processDueAttempts();
+    await processAttemptsOf([other.ticket.id]);
     const again = await get(`/events/${e.id}`, cookie);
     expect(again.body).toContain('id="purchase-form"');
     expect(again.body).not.toContain('id="sold-out"');
