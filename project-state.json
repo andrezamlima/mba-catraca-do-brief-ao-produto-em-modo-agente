@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "updatedAt": "2026-12-16",
-  "currentWave": "W4",
+  "currentWave": "done",
   "waves": {
     "W1": [
       "F01"
@@ -78,10 +78,10 @@
       "id": "F07",
       "name": "Cancelamento",
       "dir": "docs/features/F07-cancelamento",
-      "status": "in_review",
+      "status": "done",
       "branch": "feat/F07",
       "pr": 7,
-      "latestEvaluation": null
+      "latestEvaluation": "docs/features/F07-cancelamento/evaluations/2026-12-16-1832-7412824.md"
     }
   ]
 }
