@@ -1,1 +1,10 @@
-<%# Slot da página de gestão (#dashboard). Vazio em F02; preenchido por F06. %>
+<%# F06 — painel do evento (R12). A <section id="dashboard"> que envolve este partial fica em org/event.ejs. %>
+<h2>Painel</h2>
+<dl id="dashboard-numbers">
+  <dt>Confirmados</dt><dd id="dash-confirmed"><%= dashboard.confirmed %></dd>
+  <dt>Pendentes</dt><dd id="dash-pending"><%= dashboard.pending %></dd>
+  <dt>Check-ins</dt><dd id="dash-checkins"><%= dashboard.checkins %></dd>
+  <dt>Vagas disponíveis</dt><dd id="dash-available"><%= dashboard.available %></dd>
+  <dt>Receita</dt><dd id="dash-revenue"><%= formatBRL(dashboard.revenueCents) %></dd>
+  <dt>Estornados</dt><dd id="dash-refunded"><%= dashboard.refunded %></dd>
+</dl>
