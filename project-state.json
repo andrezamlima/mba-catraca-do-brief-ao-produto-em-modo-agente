@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "updatedAt": "2026-12-16",
-  "currentWave": "W2",
+  "currentWave": "W3",
   "waves": {
     "W1": [
       "F01"
@@ -42,10 +42,10 @@
       "id": "F03",
       "name": "Núcleo de compra & gateway",
       "dir": "docs/features/F03-compra-gateway",
-      "status": "planned",
+      "status": "done",
       "branch": "feat/F03",
-      "pr": null,
-      "latestEvaluation": null
+      "pr": 3,
+      "latestEvaluation": "docs/features/F03-compra-gateway/evaluations/2026-12-16-1803-7c0ab0b.md"
     },
     {
       "id": "F04",
