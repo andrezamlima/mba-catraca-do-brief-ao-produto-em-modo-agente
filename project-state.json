@@ -1,0 +1,20 @@
+{
+  "project": "catraca",
+  "updatedAt": "2026-12-16",
+  "currentWave": "W1",
+  "waves": {
+    "W1": ["F01"],
+    "W2": ["F02", "F03"],
+    "W3": ["F04", "F05", "F06"],
+    "W4": ["F07"]
+  },
+  "features": [
+    { "id": "F01", "name": "Fundação & harness", "dir": "docs/features/F01-fundacao", "status": "planned", "branch": "feat/F01", "pr": null, "latestEvaluation": null },
+    { "id": "F02", "name": "Gestão de eventos", "dir": "docs/features/F02-eventos", "status": "planned", "branch": "feat/F02", "pr": null, "latestEvaluation": null },
+    { "id": "F03", "name": "Núcleo de compra & gateway", "dir": "docs/features/F03-compra-gateway", "status": "planned", "branch": "feat/F03", "pr": null, "latestEvaluation": null },
+    { "id": "F04", "name": "Vitrine & Meus ingressos", "dir": "docs/features/F04-vitrine", "status": "planned", "branch": "feat/F04", "pr": null, "latestEvaluation": null },
+    { "id": "F05", "name": "API de parceiros", "dir": "docs/features/F05-api-parceiros", "status": "planned", "branch": "feat/F05", "pr": null, "latestEvaluation": null },
+    { "id": "F06", "name": "Check-in & Painel", "dir": "docs/features/F06-checkin-painel", "status": "planned", "branch": "feat/F06", "pr": null, "latestEvaluation": null },
+    { "id": "F07", "name": "Cancelamento", "dir": "docs/features/F07-cancelamento", "status": "planned", "branch": "feat/F07", "pr": null, "latestEvaluation": null }
+  ]
+}
