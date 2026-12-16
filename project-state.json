@@ -60,7 +60,7 @@
       "id": "F05",
       "name": "API de parceiros",
       "dir": "docs/features/F05-api-parceiros",
-      "status": "planned",
+      "status": "in_progress",
       "branch": "feat/F05",
       "pr": null,
       "latestEvaluation": null
