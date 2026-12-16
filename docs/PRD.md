@@ -25,7 +25,7 @@ Módulos de domínio compartilhados (contratos de código entre features) ficam 
 
 | ID | Feature | Wave | Provê | Consome |
 |---|---|---|---|---|
-| **F01** | Fundação & harness | W1 | Schema completo (users, events, tickets, payment_attempts, sessions), `db.withTx`, autenticação (cadastro/login/logout de participante, login de organizador), guards `requireOrganizer`/`requireParticipant`, layout base, seed idempotente, scripts `up/down/gates`, infraestrutura de testes, `AGENTS.md` | — |
+| **F01** | Fundação & harness | W1 | Schema completo (users, events, tickets, payment_attempts), `db.withTx`, autenticação (cadastro/login/logout de participante, login de organizador), guards `requireOrganizer`/`requireParticipant`, layout base, seed idempotente, scripts `up/down/gates`, infraestrutura de testes, `AGENTS.md` | — |
 | **F02** | Gestão de eventos | W2 | Área `/org`: lista dos próprios eventos, criar/editar/publicar, página de gestão `/org/events/:id` com slots para check-in, painel e cancelamento; `domain/events`: `listOnSaleEvents()`, `getOnSaleEvent(id)`, `getOwnedEvent(id, organizerId)` | F01 |
 | **F03** | Núcleo de compra & gateway | W2 | `domain/purchases`: `purchaseTicket()` com validação na ordem do contrato da API e lotação garantida sob concorrência; `seatStats(eventId)`; gateway simulado; worker assíncrono com transição guardada (`... WHERE status='pending'`); geração de código único | F01 |
 | **F04** | Vitrine & Meus ingressos | W3 | Vitrine pública, página do evento com compra pelo participante, mensagem `Ingressos esgotados`, página "Meus ingressos" | F01, F02, F03 |

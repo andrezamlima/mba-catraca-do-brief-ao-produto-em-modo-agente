@@ -83,3 +83,4 @@ Chave de parceiro: `PARTNER_API_KEY`, default `catraca-partner-key` (docker-comp
 - Cookie assinado, sem tabela de sessão: é suficiente para o MVP e não tem estado para limpar.
 - Schema inteiro na W1, para que F02 e F03 (paralelas) não editem a mesma migration.
 - Migrations SQL puras, sem ORM: o lock de linha de R07 fica explícito.
+- Limitação aceita: como a sessão é só um cookie assinado com o id do usuário, o logout apaga o cookie no navegador, mas não invalida no servidor uma cópia do cookie guardada antes do logout. Isso foi apontado na avaliação 2026-12-16-1749 e aceito para o MVP, já que o brief não pede revogação de sessão.
