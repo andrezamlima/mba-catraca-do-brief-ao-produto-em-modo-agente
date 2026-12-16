@@ -69,7 +69,7 @@
       "id": "F06",
       "name": "Check-in & Painel",
       "dir": "docs/features/F06-checkin-painel",
-      "status": "planned",
+      "status": "in_progress",
       "branch": "feat/F06",
       "pr": null,
       "latestEvaluation": null

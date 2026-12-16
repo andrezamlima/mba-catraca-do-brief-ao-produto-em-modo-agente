@@ -154,4 +154,11 @@ export async function orgRoutes(app: FastifyInstance): Promise<void> {
       throw err;
     }
   });
+
+  // F06 — check-in (R10). Esqueleto; implementação no próximo commit.
+  app.post<IdParams>('/org/events/:id/checkin', async (req, reply) => {
+    const event = await getOwnedEvent(req.params.id, await organizerId(req));
+    if (!event) return eventNotFound(reply);
+    return renderManagePage(reply, event);
+  });
 }
