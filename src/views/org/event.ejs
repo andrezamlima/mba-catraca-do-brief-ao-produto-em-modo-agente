@@ -1,0 +1,42 @@
+<%# Página de gestão do evento (R04). Seções: dados, editar, publicar, check-in (F06), painel (F06), cancelamento (F07). %>
+<p><a href="/org/events">← Meus eventos</a></p>
+<h1><%= event.name %></h1>
+<% if (notice) { %><p class="notice" id="notice"><%= notice %></p><% } %>
+<% if (error) { %><p class="error" id="error"><%= error %></p><% } %>
+
+<section id="details">
+  <h2>Dados do evento</h2>
+  <table>
+    <tr><th>Status</th><td id="event-status"><%= STATUS_LABEL[event.status] %></td></tr>
+    <tr><th>Data e hora</th><td id="event-starts-at"><%= formatDateTimeBR(event.startsAt) %></td></tr>
+    <tr><th>Local</th><td id="event-venue"><%= event.venue %></td></tr>
+    <tr><th>Lotação</th><td id="event-capacity"><%= event.capacity %></td></tr>
+    <tr><th>Preço</th><td id="event-price"><%= formatBRL(event.priceCents) %></td></tr>
+  </table>
+</section>
+
+<section id="edit">
+  <h2>Editar</h2>
+  <% if (event.status === 'cancelled') { %>
+    <p>Evento cancelado não pode ser editado.</p>
+  <% } else { %>
+    <form class="stack" method="post" action="/org/events/<%= event.id %>" novalidate>
+      <%- include('_form') %>
+      <button type="submit">Salvar alterações</button>
+    </form>
+  <% } %>
+</section>
+
+<% if (event.status === 'draft') { %>
+<section id="publish">
+  <h2>Publicar</h2>
+  <p>O evento está em rascunho e ainda não aparece na vitrine nem na API de parceiros.</p>
+  <form method="post" action="/org/events/<%= event.id %>/publish">
+    <button type="submit">Publicar</button>
+  </form>
+</section>
+<% } %>
+
+<section id="checkin"><%- include('../partials/checkin') %></section>
+<section id="dashboard"><%- include('../partials/dashboard') %></section>
+<section id="cancel"><%- include('../partials/cancel') %></section>

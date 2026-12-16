@@ -15,7 +15,7 @@ export function parsePriceToCents(raw: unknown): number | null {
   if (typeof raw !== 'string' && typeof raw !== 'number') return null;
   const s = String(raw).trim().replace(/^R\$\s*/i, '');
   let reais: string;
-  let cents = '';
+  let cents: string;
   let m: RegExpMatchArray | null;
   if ((m = s.match(/^(\d+)(?:[.,](\d{1,2}))?$/))) {
     reais = m[1]!;
