@@ -1,0 +1,22 @@
+<%# Campos do formulário de evento (criar/editar). Espera `form` e `errors`. %>
+<% const fieldError = function (f) { return errors && errors[f] ? errors[f] : null; }; %>
+<% if (errors && Object.keys(errors).length > 0) { %>
+  <div class="error" id="form-errors">
+    <ul><% Object.keys(errors).forEach(function (f) { %><li><%= errors[f] %></li><% }) %></ul>
+  </div>
+<% } %>
+<label for="name">Nome</label>
+<input id="name" name="name" maxlength="200" required value="<%= form.name %>">
+<% if (fieldError('name')) { %><small class="field-error"><%= fieldError('name') %></small><% } %>
+<label for="startsAt">Data e hora de início (horário de Brasília)</label>
+<input id="startsAt" name="startsAt" type="datetime-local" required value="<%= form.startsAt %>">
+<% if (fieldError('startsAt')) { %><small class="field-error"><%= fieldError('startsAt') %></small><% } %>
+<label for="venue">Local</label>
+<input id="venue" name="venue" maxlength="200" required value="<%= form.venue %>">
+<% if (fieldError('venue')) { %><small class="field-error"><%= fieldError('venue') %></small><% } %>
+<label for="capacity">Lotação</label>
+<input id="capacity" name="capacity" type="number" min="1" step="1" required value="<%= form.capacity %>">
+<% if (fieldError('capacity')) { %><small class="field-error"><%= fieldError('capacity') %></small><% } %>
+<label for="price">Preço (R$)</label>
+<input id="price" name="price" inputmode="decimal" placeholder="100,00" required value="<%= form.price %>">
+<% if (fieldError('price')) { %><small class="field-error"><%= fieldError('price') %></small><% } %>
