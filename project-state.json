@@ -42,9 +42,9 @@
       "id": "F03",
       "name": "Núcleo de compra & gateway",
       "dir": "docs/features/F03-compra-gateway",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "feat/F03",
-      "pr": null,
+      "pr": 3,
       "latestEvaluation": null
     },
     {
