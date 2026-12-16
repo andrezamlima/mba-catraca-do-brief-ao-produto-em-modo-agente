@@ -78,9 +78,9 @@
       "id": "F07",
       "name": "Cancelamento",
       "dir": "docs/features/F07-cancelamento",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "feat/F07",
-      "pr": null,
+      "pr": 7,
       "latestEvaluation": null
     }
   ]
