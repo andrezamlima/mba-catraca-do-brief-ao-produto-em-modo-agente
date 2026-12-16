@@ -1,0 +1,22 @@
+<h1>Meus ingressos</h1>
+<% if (newTicket) { %>
+<p class="notice" id="purchase-notice">Compra registrada: <%= STATUS_LABEL[newTicket.status] %> (código <%= newTicket.code %>)</p>
+<% } %>
+<% if (tickets.length === 0) { %>
+<p id="no-tickets">Você ainda não tem ingressos. <a href="/">Ver a vitrine</a></p>
+<% } else { %>
+<table id="tickets">
+  <thead><tr><th>Evento</th><th>Data</th><th>Status</th><th>Código</th></tr></thead>
+  <tbody>
+    <% tickets.forEach((t) => { %>
+    <tr data-ticket-code="<%= t.code %>" data-status="<%= t.status %>">
+      <td class="event-name"><%= t.eventName %></td>
+      <td class="starts-at"><%= formatDateTimeBR(t.eventStartsAt) %></td>
+      <td class="status"><%= STATUS_LABEL[t.status] %></td>
+      <td class="code"><code><%= t.code %></code></td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<p>O status muda quando o pagamento é processado: recarregue a página para ver o mais recente.</p>
+<% } %>
