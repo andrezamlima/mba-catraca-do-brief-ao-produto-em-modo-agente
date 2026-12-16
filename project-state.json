@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "updatedAt": "2026-12-16",
-  "currentWave": "W3",
+  "currentWave": "W4",
   "waves": {
     "W1": [
       "F01"
@@ -69,10 +69,10 @@
       "id": "F06",
       "name": "Check-in & Painel",
       "dir": "docs/features/F06-checkin-painel",
-      "status": "planned",
+      "status": "done",
       "branch": "feat/F06",
-      "pr": null,
-      "latestEvaluation": null
+      "pr": 6,
+      "latestEvaluation": "docs/features/F06-checkin-painel/evaluations/2026-12-16-1813-1b53158.md"
     },
     {
       "id": "F07",

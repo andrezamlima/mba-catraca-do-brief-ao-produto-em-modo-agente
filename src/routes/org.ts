@@ -1,5 +1,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { currentUser, requireOrganizer } from '../auth/index.js';
+import { checkIn } from '../domain/checkin.js';
+import { eventDashboard } from '../domain/dashboard.js';
 import {
   createEvent,
   EventConflictError,
@@ -71,12 +73,21 @@ export type ManagePageOptions = {
 /**
  * Renderiza a página de gestão (R04). F06/F07 reutilizam para re-renderizar com o resultado
  * das suas ações, passando variáveis extras para os partials.
+ * F06: assíncrona porque carrega o painel (R12), presente em toda renderização da página.
+ * Variáveis dos partials de F06: `dashboard` (sempre) e `checkinResult` (só após um check-in).
  */
-export function renderManagePage(reply: FastifyReply, event: EventRow, opts: ManagePageOptions = {}): FastifyReply {
+export async function renderManagePage(
+  reply: FastifyReply,
+  event: EventRow,
+  opts: ManagePageOptions = {},
+): Promise<FastifyReply> {
   const { code = 200, form, errors = {}, error = null, notice = null, ...extra } = opts;
+  const dashboard = await eventDashboard(event.id);
   return reply.code(code).view('org/event.ejs', {
     ...viewHelpers,
+    checkinResult: null,
     ...extra,
+    dashboard,
     title: event.name,
     event,
     form: form ?? formFromEvent(event),
@@ -153,5 +164,15 @@ export async function orgRoutes(app: FastifyInstance): Promise<void> {
       }
       throw err;
     }
+  });
+
+  // F06 — check-in (R10). Re-renderiza a página de gestão com a mensagem em #checkin-result.
+  app.post<IdParams>('/org/events/:id/checkin', async (req, reply) => {
+    const event = await getOwnedEvent(req.params.id, await organizerId(req));
+    if (!event) return eventNotFound(reply);
+    const checkinResult = await checkIn(event.id, (req.body as FormBody | undefined)?.code);
+    // Relê o evento: o status pode ter mudado (cancelamento) entre a leitura e o check-in.
+    const fresh = (await getOwnedEvent(event.id, event.organizerId)) ?? event;
+    return renderManagePage(reply, fresh, { checkinResult });
   });
 }

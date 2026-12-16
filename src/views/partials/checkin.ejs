@@ -1,1 +1,11 @@
-<%# Slot da página de gestão (#checkin). Vazio em F02; preenchido por F06. %>
+<%# F06 — check-in (R10). O campo continua disponível em evento cancelado (vale a lista de R10). %>
+<h2>Check-in</h2>
+<form class="stack" method="post" action="/org/events/<%= event.id %>/checkin">
+  <label>Código do ingresso
+    <input type="text" name="code" required maxlength="32" autocomplete="off" autocapitalize="characters">
+  </label>
+  <button type="submit">Fazer check-in</button>
+</form>
+<% if (typeof checkinResult !== 'undefined' && checkinResult) { %>
+<p id="checkin-result" class="<%= checkinResult === 'Entrada liberada' ? 'notice' : 'error' %>"><%= checkinResult %></p>
+<% } %>
