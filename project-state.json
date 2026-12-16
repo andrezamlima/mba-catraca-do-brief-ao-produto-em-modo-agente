@@ -33,10 +33,10 @@
       "id": "F02",
       "name": "Gestão de eventos",
       "dir": "docs/features/F02-eventos",
-      "status": "in_review",
+      "status": "done",
       "branch": "feat/F02",
       "pr": 2,
-      "latestEvaluation": null
+      "latestEvaluation": "docs/features/F02-eventos/evaluations/2026-12-16-1801-736a7bb.md"
     },
     {
       "id": "F03",
