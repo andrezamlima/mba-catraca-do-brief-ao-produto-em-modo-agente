@@ -35,7 +35,7 @@ export async function buildApp(opts: BuildAppOptions = {}): Promise<FastifyInsta
     reply.locals = { ...reply.locals, currentUser: await currentUser(req) };
   });
 
-  app.get('/health', async () => ({ ok: true }));
+  app.get('/health', { logLevel: 'warn' }, async () => ({ ok: true }));
 
   await app.register(authRoutes);
 
