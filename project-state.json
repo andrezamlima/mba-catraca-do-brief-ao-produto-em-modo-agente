@@ -78,7 +78,7 @@
       "id": "F07",
       "name": "Cancelamento",
       "dir": "docs/features/F07-cancelamento",
-      "status": "planned",
+      "status": "in_progress",
       "branch": "feat/F07",
       "pr": null,
       "latestEvaluation": null
