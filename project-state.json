@@ -9,7 +9,7 @@
     "W4": ["F07"]
   },
   "features": [
-    { "id": "F01", "name": "Fundação & harness", "dir": "docs/features/F01-fundacao", "status": "planned", "branch": "feat/F01", "pr": null, "latestEvaluation": null },
+    { "id": "F01", "name": "Fundação & harness", "dir": "docs/features/F01-fundacao", "status": "in_progress", "branch": "feat/F01", "pr": null, "latestEvaluation": null },
     { "id": "F02", "name": "Gestão de eventos", "dir": "docs/features/F02-eventos", "status": "planned", "branch": "feat/F02", "pr": null, "latestEvaluation": null },
     { "id": "F03", "name": "Núcleo de compra & gateway", "dir": "docs/features/F03-compra-gateway", "status": "planned", "branch": "feat/F03", "pr": null, "latestEvaluation": null },
     { "id": "F04", "name": "Vitrine & Meus ingressos", "dir": "docs/features/F04-vitrine", "status": "planned", "branch": "feat/F04", "pr": null, "latestEvaluation": null },
