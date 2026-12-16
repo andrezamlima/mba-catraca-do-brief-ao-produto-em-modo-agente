@@ -60,10 +60,10 @@
       "id": "F05",
       "name": "API de parceiros",
       "dir": "docs/features/F05-api-parceiros",
-      "status": "in_review",
+      "status": "done",
       "branch": "feat/F05",
       "pr": 5,
-      "latestEvaluation": null
+      "latestEvaluation": "docs/features/F05-api-parceiros/evaluations/2026-12-16-1812-274cf52.md"
     },
     {
       "id": "F06",
