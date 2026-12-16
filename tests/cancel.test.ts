@@ -12,7 +12,7 @@ import { processDueAttempts } from '../src/domain/gatewayWorker.js';
 import { purchaseTicket } from '../src/domain/purchases.js';
 import { getTicket, seatStats } from '../src/domain/tickets.js';
 import { newId } from '../src/ids.js';
-import { insertEvent, insertOrganizer, makeAttemptDue } from './eventFixtures.js';
+import { insertEvent, insertOrganizer, makeAttemptDue, processAttemptsOf } from './eventFixtures.js';
 import { form, login, signup, uniqueEmail } from './helpers.js';
 
 const KEY = 'catraca-partner-key';
@@ -28,7 +28,7 @@ async function buy(eventId: string, card: string) {
 
 async function confirm(ticketId: string) {
   await makeAttemptDue(ticketId);
-  await processDueAttempts();
+  await processAttemptsOf([ticketId]);
   expect((await getTicket(ticketId))!.status).toBe('confirmed');
 }
 
@@ -49,7 +49,7 @@ describe('cancelEvent — domínio (R11)', () => {
     await confirm(confirmed.id);
     const declined = await buy(ev, '4000000000000002');
     await makeAttemptDue(declined.id);
-    await processDueAttempts();
+    await processAttemptsOf([declined.id]);
     expect((await getTicket(declined.id))!.status).toBe('declined');
 
     expect(await cancelEvent(ev, org)).toEqual({ refunded: 1, cancelled: 1 });
@@ -70,7 +70,7 @@ describe('cancelEvent — domínio (R11)', () => {
     await cancelEvent(ev, org);
     await makeAttemptDue(approve.id);
     await makeAttemptDue(decline.id);
-    await processDueAttempts();
+    await processAttemptsOf([approve.id, decline.id]);
     expect((await getTicket(approve.id))!.status).toBe('cancelled');
     expect((await getTicket(decline.id))!.status).toBe('cancelled');
     const { rows } = await query<{ processed_at: Date | null }>(
@@ -168,7 +168,8 @@ describe('cancelEvent — domínio (R11)', () => {
           WHERE ticket_id IN (SELECT id FROM tickets WHERE event_id = $1)`,
         [ev],
       );
-      await processDueAttempts();
+      const ids = await query<{ id: string }>('SELECT id FROM tickets WHERE event_id = $1', [ev]);
+      await processAttemptsOf(ids.rows.map((r) => r.id));
       const after = await query<{ n: number }>(
         `SELECT count(*) AS n FROM tickets WHERE event_id = $1 AND status IN ('pending', 'confirmed')`,
         [ev],
@@ -186,7 +187,7 @@ describe('cancelEvent — domínio (R11)', () => {
       [tickets.map((t) => t.id)],
     );
     await Promise.all([processDueAttempts(), cancelEvent(ev, org), processDueAttempts()]);
-    await processDueAttempts();
+    await processAttemptsOf(tickets.map((t) => t.id));
     const { rows } = await query<{ status: string }>('SELECT status FROM tickets WHERE event_id = $1', [ev]);
     expect(rows).toHaveLength(20);
     for (const r of rows) expect(['refunded', 'cancelled']).toContain(r.status);
@@ -299,7 +300,7 @@ describe('POST /org/events/:id/cancel — rota e integração (X11, X13, X14, X1
 
     // C07-08: resposta tardia
     await makeAttemptDue(t5.ticketId);
-    await processDueAttempts();
+    await processAttemptsOf([t5.ticketId]);
     expect((await partner('GET', `/api/partner/tickets/${t5.ticketId}`)).json()).toMatchObject({ status: 'cancelled' });
 
     // C07-09

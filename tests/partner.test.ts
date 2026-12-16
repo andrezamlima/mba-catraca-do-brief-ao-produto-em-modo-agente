@@ -7,7 +7,7 @@ import { query } from '../src/db.js';
 import { processDueAttempts } from '../src/domain/gatewayWorker.js';
 import { purchaseTicket } from '../src/domain/purchases.js';
 import { TICKET_CODE_ALPHABET } from '../src/ids.js';
-import { insertEvent, makeAttemptDue } from './eventFixtures.js';
+import { insertEvent, makeAttemptDue, processAttemptsOf } from './eventFixtures.js';
 import { uniqueEmail } from './helpers.js';
 
 const KEY = config.PARTNER_API_KEY;
@@ -104,7 +104,7 @@ describe('GET /api/partner/events', () => {
     expect(await seats()).toBe(1);
 
     await makeAttemptDue(res.json().ticketId);
-    await processDueAttempts();
+    await processAttemptsOf([res.json().ticketId]);
     expect(await seats()).toBe(2);
   });
 });

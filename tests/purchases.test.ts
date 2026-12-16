@@ -4,7 +4,7 @@ import { processDueAttempts } from '../src/domain/gatewayWorker.js';
 import { purchaseTicket } from '../src/domain/purchases.js';
 import { getTicket, getTicketByCode, listTicketsForUser, seatStats } from '../src/domain/tickets.js';
 import { TICKET_CODE_ALPHABET } from '../src/ids.js';
-import { insertEvent, makeAttemptDue } from './eventFixtures.js';
+import { insertEvent, makeAttemptDue, processAttemptsOf } from './eventFixtures.js';
 import { uniqueEmail } from './helpers.js';
 
 const OK_CARD = '4000000000000001';
@@ -118,7 +118,7 @@ describe('gateway + worker', () => {
     expect((await seatStats(eventId)).available).toBe(0);
     await makeAttemptDue(a.ticket.id);
     await makeAttemptDue(d.ticket.id);
-    await processDueAttempts();
+    await processAttemptsOf([a.ticket.id, d.ticket.id]);
     expect((await getTicket(a.ticket.id))!.status).toBe('confirmed');
     expect((await getTicket(d.ticket.id))!.status).toBe('declined');
     expect(await seatStats(eventId)).toEqual({ capacity: 2, occupied: 1, available: 1 });
@@ -131,7 +131,7 @@ describe('gateway + worker', () => {
     if (!r.ok) throw new Error('compra falhou');
     await processDueAttempts();
     await new Promise((res) => setTimeout(res, 100)); // 2–4 s × 0.01
-    await processDueAttempts();
+    await processAttemptsOf([r.ticket.id]);
     expect((await getTicket(r.ticket.id))!.status).toBe('confirmed');
   });
 
