@@ -1,0 +1,15 @@
+<header>
+  <a class="brand" href="/">Catraca</a>
+  <nav>
+    <a href="/">Vitrine</a>
+    <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+      <% if (currentUser.role === 'participant') { %><a href="/my-tickets">Meus ingressos</a><% } %>
+      <% if (currentUser.role === 'organizer') { %><a href="/org/events">Meus eventos</a><% } %>
+      <span class="who"><%= currentUser.name %></span>
+      <form class="inline" method="post" action="/logout"><button class="link" type="submit">Sair</button></form>
+    <% } else { %>
+      <a href="/login">Entrar</a>
+      <a href="/signup">Criar conta</a>
+    <% } %>
+  </nav>
+</header>

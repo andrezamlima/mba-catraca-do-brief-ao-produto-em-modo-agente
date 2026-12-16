@@ -5,12 +5,15 @@ Catraca: venda de ingressos para eventos pequenos. Node 22 + TypeScript + Fastif
 ## Comandos
 | O quê | Comando |
 |---|---|
-| Subir tudo (build, migrations, seed) | `./scripts/up.sh` → http://localhost:3000 |
-| Derrubar tudo | `./scripts/down.sh` |
-| Gates (lint + typecheck + testes) | `./scripts/gates.sh` |
-| Rodar só alguns testes | `./scripts/test.sh tests/<arquivo>.test.ts` |
-| Rajada de concorrência (passo 15) | `./scripts/burst.sh <eventId>` |
-| Fluxo do avaliador (partes de API) | `./scripts/evaluator-flow.sh` |
+| Subir tudo (build, migrations, seed) | `./scripts/up.sh` → http://localhost:3000 (health: `/health`) |
+| Derrubar tudo (mantém o volume do banco) | `./scripts/down.sh` |
+| Gates (lint + typecheck + testes, em container com Postgres próprio) | `./scripts/gates.sh` |
+| Rodar só alguns testes (mesmo ambiente do gates) | `./scripts/test.sh tests/<arquivo>.test.ts` |
+| Logs da app | `docker compose logs -f app` |
+| Rajada de concorrência (passo 15) — entregue pela F05 | `./scripts/burst.sh <eventId>` |
+| Fluxo do avaliador (partes de API) — entregue pela F07 | `./scripts/evaluator-flow.sh` |
+
+No host só é preciso Docker: build, lint, typecheck e testes rodam em containers. Para o editor, `npm ci` instala as dependências localmente.
 
 Seed: `orga@catraca.dev`, `orgb@catraca.dev`, `participante@catraca.dev`, senha `catraca123`. Chave de parceiro: `catraca-partner-key`.
 
@@ -23,6 +26,14 @@ Seed: `orga@catraca.dev`, `orgb@catraca.dev`, `participante@catraca.dev`, senha 
 | Relatórios de avaliação | `docs/features/F0X-<nome>/evaluations/` |
 | Prompt do avaliador | `docs/evaluator-prompt.md` |
 | Estado do projeto | `project-state.json` |
+
+## Convenções de código (F01)
+- `src/db.ts`: `query(sql, params)` e `withTx(async (client) => ...)`; pool `pg` com 20 conexões.
+- `src/ids.ts`: `newId('usr'|'evt'|'tkt')`, `newTicketCode()` (8 caracteres, alfabeto sem `Z`, `0`, `O`, `1`, `I`).
+- `src/auth/index.ts`: `currentUser(req)`, guards `requireOrganizer` / `requireParticipant` (preHandler), `isValidEmail`.
+- Rotas: cada feature no próprio arquivo de `src/routes/` (`public.ts` F04, `org.ts` F02/F06/F07, `partner.ts` F05) e uma linha em `src/app.ts`. Toda rota de `org.ts` passa por `requireOrganizer`.
+- Views EJS em `src/views/`, renderizadas dentro de `layout.ejs` via `reply.view('<pagina>.ejs', { title, ... })`; `currentUser` já está disponível em toda view.
+- Testes: `tests/*.test.ts` (Vitest + `app.inject`); o banco de testes é zerado e migrado no `tests/globalSetup.ts`. Use e-mails únicos (`uniqueEmail()` em `tests/helpers.ts`), pois os arquivos rodam em paralelo.
 
 ## Regras do projeto
 1. **Comece pelo estado.** Leia `project-state.json` e trabalhe só na feature da wave atual. Leia a spec, o plano e o contrato dela antes de codar.

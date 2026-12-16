@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' && title ? title + ' · Catraca' : 'Catraca' %></title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 0 1rem 2rem; color: #222; }
+    header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ddd; padding: .75rem 0; margin-bottom: 1.5rem; }
+    header nav a, header nav button { margin-left: 1rem; }
+    .brand { font-weight: 700; font-size: 1.25rem; text-decoration: none; color: inherit; }
+    .inline { display: inline; }
+    button.link { background: none; border: none; color: #0645ad; text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+    .error { color: #a00; background: #fee; border: 1px solid #f99; padding: .5rem .75rem; }
+    .notice { color: #064; background: #efe; border: 1px solid #9c9; padding: .5rem .75rem; }
+    form.stack label { display: block; margin: .75rem 0 .25rem; }
+    form.stack input { padding: .4rem; width: 100%; max-width: 320px; }
+    form.stack button { margin-top: 1rem; }
+    table { border-collapse: collapse; } td, th { border: 1px solid #ddd; padding: .35rem .6rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <%- include('partials/nav') %>
+  <main>
+    <%- body %>
+  </main>
+</body>
+</html>
