@@ -51,9 +51,9 @@
       "id": "F04",
       "name": "Vitrine & Meus ingressos",
       "dir": "docs/features/F04-vitrine",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "feat/F04",
-      "pr": null,
+      "pr": 4,
       "latestEvaluation": null
     },
     {
