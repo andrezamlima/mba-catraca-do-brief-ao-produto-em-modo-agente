@@ -51,19 +51,19 @@
       "id": "F04",
       "name": "Vitrine & Meus ingressos",
       "dir": "docs/features/F04-vitrine",
-      "status": "planned",
+      "status": "done",
       "branch": "feat/F04",
-      "pr": null,
-      "latestEvaluation": null
+      "pr": 4,
+      "latestEvaluation": "docs/features/F04-vitrine/evaluations/2026-12-16-1811-018f7cc.md"
     },
     {
       "id": "F05",
       "name": "API de parceiros",
       "dir": "docs/features/F05-api-parceiros",
-      "status": "planned",
+      "status": "done",
       "branch": "feat/F05",
-      "pr": null,
-      "latestEvaluation": null
+      "pr": 5,
+      "latestEvaluation": "docs/features/F05-api-parceiros/evaluations/2026-12-16-1812-274cf52.md"
     },
     {
       "id": "F06",

@@ -1,0 +1,22 @@
+<h1><%= event.name %></h1>
+<dl>
+  <dt>Data</dt><dd class="starts-at"><%= formatDateTimeBR(event.startsAt) %></dd>
+  <dt>Local</dt><dd class="venue"><%= event.venue %></dd>
+  <dt>Preço</dt><dd class="price"><%= formatBRL(event.priceCents) %></dd>
+  <dt>Vagas disponíveis</dt><dd class="available" data-available="<%= available %>"><%= available %></dd>
+</dl>
+<% if (available <= 0) { %>
+<p class="error" id="sold-out">Ingressos esgotados</p>
+<% } else { %>
+  <% if (error) { %><p class="error" id="purchase-error"><%= error %></p><% } %>
+  <% if (user && user.role === 'participant') { %>
+<form class="stack" id="purchase-form" method="post" action="/events/<%= encodeURIComponent(event.id) %>/purchase">
+  <label for="cardNumber">Número do cartão</label>
+  <input id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="4000000000000001" required>
+  <button type="submit">Comprar 1 ingresso</button>
+</form>
+  <% } else if (!user) { %>
+<p id="login-to-buy"><a href="/login?next=<%= encodeURIComponent('/events/' + event.id) %>">Entre para comprar</a></p>
+  <% } %>
+<% } %>
+<p><a href="/">Voltar à vitrine</a></p>
