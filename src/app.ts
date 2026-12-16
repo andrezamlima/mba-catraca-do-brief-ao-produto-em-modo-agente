@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { authRoutes, currentUser } from './auth/index.js';
 import { config } from './config.js';
 import { orgRoutes } from './routes/org.js';
+import { partnerRoutes } from './routes/partner.js';
 import { publicRoutes } from './routes/public.js';
 
 // Funciona de src/ (testes) e de dist/ (runtime): as views ficam em <raiz>/src/views.
@@ -42,7 +43,7 @@ export async function buildApp(opts: BuildAppOptions = {}): Promise<FastifyInsta
   // Uma linha por feature: cada uma registra suas rotas no próprio arquivo de src/routes/.
   await app.register(publicRoutes); // F01 provisória → F04 (vitrine, Meus ingressos)
   await app.register(orgRoutes); // F01 provisória → F02 (gestão), F06 (check-in/painel), F07 (cancelamento)
-  // F05: await app.register(partnerRoutes);
+  await app.register(partnerRoutes); // F05 (API de parceiros)
 
   app.setNotFoundHandler(async (req, reply) => {
     if (req.url.startsWith('/api/')) return reply.code(404).send({ error: 'not_found' });
